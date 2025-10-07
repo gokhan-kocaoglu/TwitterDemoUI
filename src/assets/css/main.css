@@ -55,7 +55,7 @@ a:focus {
 
 a:hover {
   text-decoration: none;
-  color: #57b846;
+  color: #021342;
 }
 
 /*---------------------------------------------*/
@@ -221,7 +221,7 @@ iframe {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  padding: 177px 130px 33px 95px;
+  padding: 100px 130px 33px 100px;
 }
 
 /*------------------------------------------------------------------
@@ -349,7 +349,7 @@ iframe {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  padding-top: 20px;
+  padding-top: 10px;
 }
 
 .login100-form-btn {
@@ -610,4 +610,34 @@ iframe {
   font-size: 0.9rem;
   color: #6b7280;
   font-weight: 600;
+}
+
+.form-row-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+}
+
+/* Checkbox görünümü ve odak durumu */
+.form-row-inline .input-check {
+  width: 16px;
+  height: 16px;
+  /* modern tarayıcılarda marka rengini yansıtmak için */
+  accent-color: #03a9f4;
+}
+
+.form-row-inline label {
+  cursor: pointer;
+  font-family: Poppins-Regular;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #666666;
+}
+
+/* Klavye erişilebilirliği için */
+.form-row-inline .input-check:focus-visible {
+  outline: 2px solid #03a9f4;
+  outline-offset: 2px;
+  border-radius: 4px;
 }

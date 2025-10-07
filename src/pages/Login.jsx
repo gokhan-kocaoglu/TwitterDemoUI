@@ -125,23 +125,14 @@ export default function Login() {
             {/* Server Error */}
             {serverError && <p className="input-error">{serverError}</p>}
 
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 8,
-                marginTop: 8,
-                marginBottom: 8,
-              }}
-            >
+            <div className="form-row-inline">
               <input
                 id="rememberMe"
                 type="checkbox"
+                className="input-check"
                 {...register("rememberMe")}
               />
-              <label htmlFor="rememberMe" style={{ cursor: "pointer" }}>
-                Beni hatırla
-              </label>
+              <label htmlFor="rememberMe">Beni hatırla</label>
             </div>
 
             <div className="container-login100-form-btn">
