@@ -1,15 +1,14 @@
 import http from "../http";
+import { getCurrentUserId } from "../userIdentity";
 
 export const tweetService = {
   create(payload) {
-    // payload: { content, ... } backend DTO’una göre eşle
-    return http.post("/tweet", payload).then((r) => r.data);
+    const userId = getCurrentUserId();
+    return http.post("/tweet", { ...payload, userId }).then((r) => r.data);
   },
 
   findById(id) {
-    // Controller’da @RequestParam Long id kullandın:
     return http.get("/tweet/findById", { params: { id } }).then((r) => r.data);
-    // Eğer path param olsaydı: return http.get(`/tweet/${id}`).then(r=>r.data);
   },
 
   findByUserId(userId) {
@@ -29,5 +28,9 @@ export const tweetService = {
 
   findTweet(id) {
     return http.get(`/tweet/${id}`).then((r) => r.data);
+  },
+
+  list() {
+    return http.get("/tweet").then((r) => r.data);
   },
 };

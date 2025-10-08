@@ -11,4 +11,11 @@ export const commentService = {
   remove(id) {
     return http.delete(`/comment/${id}`).then((r) => r.data);
   },
+  byTweetId(tweetId) {
+    const tid = Number(tweetId);
+    if (!tid) return Promise.reject(new Error("tweetId zorunludur."));
+    return http
+      .get("/comment/byTweet", { params: { tweetId: tid } })
+      .then((r) => r.data);
+  },
 };

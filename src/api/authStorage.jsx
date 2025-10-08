@@ -2,6 +2,7 @@ import useWebStorage from "../hooks/useWebStorage";
 
 export const ACCESS_KEY = "token";
 export const REFRESH_KEY = "refreshToken";
+export const USER_ID_KEY = "uid";
 
 /* -----------------------------
  * Hook API (React bileşenlerinde)
@@ -40,6 +41,29 @@ const logStorageError = (phase, err) => {
   }
 };
 
+export const getUserId = () => {
+  try {
+    const s = sessionStorage.getItem(USER_ID_KEY);
+    if (s !== null) return JSON.parse(s);
+    const l = localStorage.getItem(USER_ID_KEY);
+    return l !== null ? JSON.parse(l) : "";
+  } catch {
+    return "";
+  }
+};
+
+export const setUserId = (uid, remember = false) => {
+  const str = JSON.stringify(uid ?? "");
+  try {
+    sessionStorage.removeItem(USER_ID_KEY);
+    localStorage.removeItem(USER_ID_KEY);
+    if (remember) localStorage.setItem(USER_ID_KEY, str);
+    else sessionStorage.setItem(USER_ID_KEY, str);
+  } catch {
+    return "User id set edilemedi.";
+  }
+};
+
 const write = (key, value, remember = false) => {
   const str = JSON.stringify(value ?? "");
   try {
@@ -73,4 +97,5 @@ export const setRefreshToken = (t, remember = false) =>
 export const clearAuth = () => {
   remove(ACCESS_KEY);
   remove(REFRESH_KEY);
+  remove(USER_ID_KEY);
 };

@@ -4,6 +4,8 @@ import {
   setRefreshToken,
   clearAuth,
   getAccessToken,
+  setUserId,
+  getUserId,
 } from "../authStorage";
 import { decodeJwtPayload } from "../userIdentity";
 
@@ -54,12 +56,13 @@ export const authService = {
 
       const fromJwt = getUserFromToken(data.token);
       const user = {
-        id: fromJwt?.id ?? data.userId ?? null,
+        id: data.userId ?? null,
         userName: fromJwt?.userName ?? data.userName ?? null,
         email: fromJwt?.email ?? data.email ?? null,
         roles: fromJwt?.roles ?? [],
         raw: fromJwt?.raw ?? null,
       };
+      if (user.id != null) setUserId(user.id, remember);
       return { token: data.token, user };
     } catch (err) {
       throw normalizeAuthError(err);
@@ -79,6 +82,11 @@ export const authService = {
   getSession() {
     const token = getAccessToken();
     if (!token) return null;
-    return { token, user: getUserFromToken(token) || null };
+    const fromJwt = getUserFromToken(token) || {};
+    const resolvedId = fromJwt.id ?? getUserId() ?? null; // << id'yi çöz
+    return {
+      token,
+      user: { ...fromJwt, id: resolvedId },
+    };
   },
 };

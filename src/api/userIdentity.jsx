@@ -1,4 +1,4 @@
-import { getAccessToken } from "./authStorage";
+import { getAccessToken, getUserId } from "./authStorage";
 
 function base64UrlDecode(input) {
   try {
@@ -33,7 +33,12 @@ export function decodeJwtPayload(token) {
 export function getCurrentUserId() {
   const token = getAccessToken();
   const payload = decodeJwtPayload(token);
-  return payload?.userId ?? payload?.sub ?? null;
+
+  const fromJwtId = payload?.userId ?? null; // gerçek numeric id varsa
+  const fromStore = getUserId() ?? null; // login response'tan saklanan uid
+  const fromSub = payload?.sub ?? null; // username (en son çare)
+  // Öncelik: JWT userId -> storage uid -> sub (username)
+  return fromJwtId ?? fromStore ?? fromSub;
 }
 
 export function getCurrentUser() {
