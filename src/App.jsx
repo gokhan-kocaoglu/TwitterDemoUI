@@ -6,6 +6,7 @@ import "react-toastify/dist/ReactToastify.css";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import TwitterHome from "./pages/TwitterHome";
+import Profile from "./pages/Profil";
 
 export default function App() {
   return (
@@ -13,8 +14,8 @@ export default function App() {
       <ToastContainer
         position="top-right"
         autoClose={3000}
-        pauseOnFocusLoss={false} // tab değiştirince süre durmasın
-        closeOnClick={false} // yanlışlıkla tıklayıp kapanmasın
+        pauseOnFocusLoss={false}
+        closeOnClick={false}
       />
       <Routes>
         <Route path="/login" element={<Login />} />
@@ -22,6 +23,7 @@ export default function App() {
         {/* Korumalı */}
         <Route element={<ProtectedRoute />}>
           <Route path="/" element={<TwitterHome />} />
+          <Route path="/profile" element={<Profile />} />
         </Route>
       </Routes>
     </BrowserRouter>

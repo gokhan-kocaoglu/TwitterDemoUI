@@ -73,7 +73,7 @@ export const authService = {
     try {
       await http.post("/logout");
     } catch {
-      // intentionally ignored
+      // sunucuda bu servis yok
     } finally {
       clearAuth();
     }
@@ -83,7 +83,7 @@ export const authService = {
     const token = getAccessToken();
     if (!token) return null;
     const fromJwt = getUserFromToken(token) || {};
-    const resolvedId = fromJwt.id ?? getUserId() ?? null; // << id'yi çöz
+    const resolvedId = fromJwt.id ?? getUserId() ?? null; // << id jwt mi yoksa metodtan mı geliyor ?
     return {
       token,
       user: { ...fromJwt, id: resolvedId },

@@ -7,7 +7,6 @@ function base64UrlDecode(input) {
       .replace(/_/g, "/")
       .padEnd(input.length + ((4 - (input.length % 4)) % 4), "=");
     const str = atob(base64);
-    // UTF-8 decode
     try {
       return decodeURIComponent(escape(str));
     } catch {

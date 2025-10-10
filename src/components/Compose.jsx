@@ -12,7 +12,7 @@ export default function Compose({ currentUser, onCreated }) {
     if (!canPost || posting) return;
     setPosting(true);
     try {
-      // DTO: backend'ine göre eşle. Varsayım: { content: string }
+      // DTO: backend'ine göre eşle.
       const created = await tweetService.create({ content: text.trim() });
       setText("");
       onCreated?.(created);
@@ -27,7 +27,7 @@ export default function Compose({ currentUser, onCreated }) {
     <div className="x-compose">
       <div className="x-compose-row">
         <div className="x-avatar">
-          {(currentUser?.userName || "?").charAt(0).toUpperCase()}
+          {(currentUser?.id || "?").charAt(0).toUpperCase()}
         </div>
         <textarea
           className="x-compose-input"

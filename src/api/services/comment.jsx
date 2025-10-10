@@ -2,7 +2,6 @@ import http from "../http";
 
 export const commentService = {
   create(payload) {
-    // { tweetId, content,userId }
     return http.post("/comment", payload).then((r) => r.data);
   },
   update(id, payload) {

@@ -19,7 +19,6 @@ http.interceptors.request.use((config) => {
   return config;
 });
 
-// ---- 401 refresh AKIŞI (backend'in varsa kullan; yoksa yoruma al) ----
 let refreshing = false;
 let queue = [];
 
@@ -34,7 +33,7 @@ http.interceptors.response.use(
     const original = error?.config;
     const status = error?.response?.status;
 
-    // refresh endpoint'in yoksa buradan RETURN
+    // refresh endpoint olmadığı için buradan RETURN
     if (status !== 401 || original?._retry) return Promise.reject(error);
 
     const refreshToken = getRefreshToken();

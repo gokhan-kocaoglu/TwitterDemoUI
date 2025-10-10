@@ -5,7 +5,6 @@ export const likeService = {
     return http.post("/like", tweetId).then((r) => r.data);
   },
   unlike(tweetId) {
-    // backend nasıl tasarladıysa ona göre:
     return http.post("/dislike", tweetId).then((r) => r.data);
   },
   getByUser(userId) {

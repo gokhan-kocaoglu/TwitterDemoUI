@@ -39,7 +39,6 @@ export default function Sidebar({ currentUser, onLoggedOut }) {
       <div className="x-userbar">
         <div className="x-user-info">
           <div className="x-user-name">
-            {console.log(currentUser)}
             {"@" + currentUser?.id || "Kullanıcı"}
           </div>
           <div className="x-user-email">{currentUser?.email || ""}</div>

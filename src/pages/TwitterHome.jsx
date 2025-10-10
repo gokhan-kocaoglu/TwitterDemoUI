@@ -7,6 +7,7 @@ import { tweetService } from "../api/services/tweet";
 import { notifyError } from "../utils/toast";
 import { likeService } from "../api/services/like";
 import { getCurrentUserId } from "../api/userIdentity";
+import { retweetService } from "../api/services/retweet";
 
 export default function Home() {
   const session = authService.getSession();
@@ -14,6 +15,9 @@ export default function Home() {
   const [tweets, setTweets] = useState([]);
   const [likedIds, setLikedIds] = useState(() => new Set());
   const [loading, setLoading] = useState(true);
+
+  const [retweetedIds, setRetweetedIds] = useState(new Set());
+  const [retweetIdByTweetId, setRetweetIdByTweetId] = useState(new Map());
 
   const loadFeed = useCallback(async () => {
     setLoading(true);
@@ -23,14 +27,33 @@ export default function Home() {
       let likedIdsArr = [];
       const uid = getCurrentUserId();
       if (uid) {
-        const res = await likeService.getByUser(uid); // [{ id, content, ... }, ...]
+        const res = await likeService.getByUser(uid);
         if (Array.isArray(res)) {
           likedIdsArr = res
-            .map((t) => t && (t.id ?? t.tweetId)) // id varsa onu, yoksa tweetId (ileride olursa)
+            .map((t) => t && (t.id ?? t.tweetId)) // id varsa onu, yoksa tweetId
             .filter((v) => v !== undefined && v !== null)
             .map((v) => Number(v)); // "4" gibi string gelirse normalize et
         }
       }
+
+      // --- RETWEETS ---
+      let retweetedIdsArr = [];
+      let pairs = []; // [ [tweetId, retweetId], ... ]
+      if (uid) {
+        const ret = await retweetService.findRetweet(uid);
+        if (Array.isArray(ret)) {
+          retweetedIdsArr = ret
+            .map((x) => Number(x?.tweetId))
+            .filter((v) => Number.isFinite(v));
+          pairs = ret
+            .map((x) => [Number(x?.tweetId), Number(x?.id)])
+            .filter(
+              ([tId, rId]) => Number.isFinite(tId) && Number.isFinite(rId)
+            );
+        }
+      }
+      setRetweetedIds(new Set(retweetedIdsArr));
+      setRetweetIdByTweetId(new Map(pairs));
 
       setLikedIds(new Set(likedIdsArr));
       setTweets(list || []);
@@ -87,6 +110,8 @@ export default function Home() {
               tweet={tweet}
               likedIds={likedIds}
               currentUser={currentUser}
+              retweetedIds={retweetedIds}
+              retweetIdByTweetId={retweetIdByTweetId}
               onDeleted={handleDeleted}
               onPatched={handlePatched}
             />

@@ -4,10 +4,6 @@ export const ACCESS_KEY = "token";
 export const REFRESH_KEY = "refreshToken";
 export const USER_ID_KEY = "uid";
 
-/* -----------------------------
- * Hook API (React bileşenlerinde)
- * ----------------------------- */
-// setToken(value, { persistent }) -> persistent=true => localStorage, false => sessionStorage
 export function useAccessToken(defaultValue = "") {
   const [token, setToken, clear] = useWebStorage(ACCESS_KEY, defaultValue);
   return { token, setToken, clear };
@@ -21,9 +17,6 @@ export function useRefreshToken(defaultValue = "") {
   return { refreshToken, setRefreshToken: setRefreshTokenHook, clear };
 }
 
-/* -------------------------------------------
- * Düz fonksiyon API (React dışı yerlerde)
- * ------------------------------------------- */
 const read = (key) => {
   try {
     const s = sessionStorage.getItem(key);
